@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTuber Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        #splash-thumbnail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 9999;
+            background-image: url('YouTubeSimThumbnail.png');
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0,0,0,0.8);
+            opacity: 1; /* Ensure immediate visibility */
+            transition: opacity 0.5s ease; /* Smooth fade out */
+        }
+        #splash-thumbnail img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="splash-thumbnail">
+        <img src="YouTubeSimThumbnail.png" alt="YouTube Simulator Thumbnail">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const splashThumbnail = document.getElementById('splash-thumbnail');
+            
+            // Remove splash screen after 3 seconds, but ensure immediate load
+            setTimeout(() => {
+                splashThumbnail.style.opacity = '0';
+                setTimeout(() => {
+                    splashThumbnail.style.display = 'none';
+                }, 500); // Fade out duration
+            }, 3000); // 3 seconds display
+        });
+    </script>
+
+    <div id="app">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-container">
+                <h1>YouTuber Simulator</h1>
+                <p>Start your journey to becoming the next big creator!</p>
+                <button onclick="startGame()" class="btn primary">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Account Creation Screen -->
+        <div id="account-creation" class="screen">
+            <div class="creation-container">
+                <h2>Create Your Channel</h2>
+                
+                <div class="form-group">
+                    <label for="country-select">Choose Your Country:</label>
+                    <select id="country-select" onchange="updateCountryInfo()">
+                        <option value="">Select a country...</option>
+                        <option value="us">United States (330M)</option>
+                        <option value="china">China (1.4B)</option>
+                        <option value="india">India (1.4B)</option>
+                        <option value="indonesia">Indonesia (270M)</option>
+                        <option value="brazil">Brazil (215M)</option>
+                        <option value="pakistan">Pakistan (225M)</option>
+                        <option value="nigeria">Nigeria (220M)</option>
+                        <option value="bangladesh">Bangladesh (165M)</option>
+                        <option value="russia">Russia (145M)</option>
+                        <option value="mexico">Mexico (130M)</option>
+                        <option value="japan">Japan (125M)</option>
+                        <option value="philippines">Philippines (110M)</option>
+                        <option value="ethiopia">Ethiopia (120M)</option>
+                        <option value="vietnam">Vietnam (98M)</option>
+                        <option value="turkey">Turkey (85M)</option>
+                        <option value="germany">Germany (83M)</option>
+                        <option value="iran">Iran (85M)</option>
+                        <option value="thailand">Thailand (70M)</option>
+                        <option value="uk">United Kingdom (67M)</option>
+                        <option value="france">France (68M)</option>
+                        <option value="italy">Italy (60M)</option>
+                        <option value="south_africa">South Africa (60M)</option>
+                        <option value="south_korea">South Korea (52M)</option>
+                        <option value="colombia">Colombia (51M)</option>
+                        <option value="spain">Spain (47M)</option>
+                        <option value="ukraine">Ukraine (44M)</option>
+                        <option value="argentina">Argentina (45M)</option>
+                        <option value="algeria">Algeria (44M)</option>
+                        <option value="sudan">Sudan (45M)</option>
+                        <option value="uganda">Uganda (47M)</option>
+                        <option value="iraq">Iraq (41M)</option>
+                        <option value="poland">Poland (38M)</option>
+                        <option value="canada">Canada (38M)</option>
+                        <option value="morocco">Morocco (37M)</option>
+                        <option value="saudi_arabia">Saudi Arabia (35M)</option>
+                        <option value="uzbekistan">Uzbekistan (34M)</option>
+                        <option value="peru">Peru (33M)</option>
+                        <option value="afghanistan">Afghanistan (39M)</option>
+                        <option value="malaysia">Malaysia (33M)</option>
+                        <option value="angola">Angola (33M)</option>
+                        <option value="mozambique">Mozambique (32M)</option>
+                        <option value="ghana">Ghana (32M)</option>
+                        <option value="yemen">Yemen (30M)</option>
+                        <option value="nepal">Nepal (30M)</option>
+                        <option value="venezuela">Venezuela (28M)</option>
+                        <option value="madagascar">Madagascar (28M)</option>
+                        <option value="cameroon">Cameroon (27M)</option>
+                        <option value="ivory_coast">Ivory Coast (27M)</option>
+                        <option value="north_korea">North Korea (26M)</option>
+                        <option value="australia">Australia (26M)</option>
+                        <option value="niger">Niger (25M)</option>
+                        <option value="sri_lanka">Sri Lanka (22M)</option>
+                        <option value="burkina_faso">Burkina Faso (22M)</option>
+                        <option value="mali">Mali (21M)</option>
+                        <option value="romania">Romania (19M)</option>
+                        <option value="malawi">Malawi (20M)</option>
+                        <option value="chile">Chile (19M)</option>
+                        <option value="kazakhstan">Kazakhstan (19M)</option>
+                        <option value="zambia">Zambia (19M)</option>
+                        <option value="guatemala">Guatemala (18M)</option>
+                        <option value="ecuador">Ecuador (18M)</option>
+                        <option value="syria">Syria (18M)</option>
+                        <option value="netherlands">Netherlands (17M)</option>
+                        <option value="senegal">Senegal (17M)</option>
+                        <option value="cambodia">Cambodia (17M)</option>
+                        <option value="chad">Chad (17M)</option>
+                        <option value="somalia">Somalia (16M)</option>
+                        <option value="zimbabwe">Zimbabwe (15M)</option>
+                        <option value="guinea">Guinea (13M)</option>
+                        <option value="rwanda">Rwanda (13M)</option>
+                        <option value="benin">Benin (12M)</option>
+                        <option value="burundi">Burundi (12M)</option>
+                        <option value="tunisia">Tunisia (12M)</option>
+                        <option value="bolivia">Bolivia (12M)</option>
+                        <option value="belgium">Belgium (11M)</option>
+                        <option value="haiti">Haiti (11M)</option>
+                        <option value="cuba">Cuba (11M)</option>
+                        <option value="south_sudan">South Sudan (11M)</option>
+                        <option value="dominican_republic">Dominican Republic (11M)</option>
+                        <option value="czech_republic">Czech Republic (11M)</option>
+                        <option value="greece">Greece (10M)</option>
+                        <option value="jordan">Jordan (10M)</option>
+                        <option value="portugal">Portugal (10M)</option>
+                        <option value="azerbaijan">Azerbaijan (10M)</option>
+                        <option value="sweden">Sweden (10M)</option>
+                        <option value="honduras">Honduras (10M)</option>
+                        <option value="united_arab_emirates">United Arab Emirates (10M)</option>
+                        <option value="hungary">Hungary (10M)</option>
+                        <option value="tajikistan">Tajikistan (10M)</option>
+                        <option value="belarus">Belarus (9M)</option>
+                        <option value="austria">Austria (9M)</option>
+                        <option value="papua_new_guinea">Papua New Guinea (9M)</option>
+                        <option value="serbia">Serbia (9M)</option>
+                        <option value="israel">Israel (9M)</option>
+                        <option value="switzerland">Switzerland (9M)</option>
+                        <option value="togo">Togo (8M)</option>
+                        <option value="sierra_leone">Sierra Leone (8M)</option>
+                        <option value="laos">Laos (7M)</option>
+                        <option value="paraguay">Paraguay (7M)</option>
+                        <option value="bulgaria">Bulgaria (7M)</option>
+                        <option value="libya">Libya (7M)</option>
+                        <option value="lebanon">Lebanon (7M)</option>
+                        <option value="nicaragua">Nicaragua (7M)</option>
+                        <option value="kyrgyzstan">Kyrgyzstan (7M)</option>
+                        <option value="el_salvador">El Salvador (6M)</option>
+                        <option value="turkmenistan">Turkmenistan (6M)</option>
+                        <option value="singapore">Singapore (6M)</option>
+                        <option value="denmark">Denmark (6M)</option>
+                        <option value="finland">Finland (6M)</option>
+                        <option value="slovakia">Slovakia (5M)</option>
+                        <option value="norway">Norway (5M)</option>
+                        <option value="oman">Oman (5M)</option>
+                        <option value="palestine">Palestine (5M)</option>
+                        <option value="costa_rica">Costa Rica (5M)</option>
+                        <option value="liberia">Liberia (5M)</option>
+                        <option value="ireland">Ireland (5M)</option>
+                        <option value="central_african_republic">Central African Republic (5M)</option>
+                        <option value="new_zealand">New Zealand (5M)</option>
+                        <option value="mauritania">Mauritania (5M)</option>
+                        <option value="panama">Panama (4M)</option>
+                        <option value="kuwait">Kuwait (4M)</option>
+                        <option value="croatia">Croatia (4M)</option>
+                        <option value="moldova">Moldova (4M)</option>
+                        <option value="georgia">Georgia (4M)</option>
+                        <option value="eritrea">Eritrea (4M)</option>
+                        <option value="uruguay">Uruguay (3M)</option>
+                        <option value="bosnia_and_herzegovina">Bosnia and Herzegovina (3M)</option>
+                        <option value="mongolia">Mongolia (3M)</option>
+                        <option value="armenia">Armenia (3M)</option>
+                        <option value="jamaica">Jamaica (3M)</option>
+                        <option value="qatar">Qatar (3M)</option>
+                        <option value="albania">Albania (3M)</option>
+                        <option value="puerto_rico">Puerto Rico (3M)</option>
+                        <option value="lithuania">Lithuania (3M)</option>
+                        <option value="namibia">Namibia (3M)</option>
+                        <option value="gambia">Gambia (2M)</option>
+                        <option value="botswana">Botswana (2M)</option>
+                        <option value="gabon">Gabon (2M)</option>
+                        <option value="lesotho">Lesotho (2M)</option>
+                        <option value="north_macedonia">North Macedonia (2M)</option>
+                        <option value="slovenia">Slovenia (2M)</option>
+                        <option value="guinea-bissau">Guinea-Bissau (2M)</option>
+                        <option value="latvia">Latvia (2M)</option>
+                        <option value="bahrain">Bahrain (2M)</option>
+                        <option value="equatorial_guinea">Equatorial Guinea (1M)</option>
+                        <option value="trinidad_and_tobago">Trinidad and Tobago (1M)</option>
+                        <option value="estonia">Estonia (1M)</option>
+                        <option value="timor-leste">Timor-Leste (1M)</option>
+                        <option value="mauritius">Mauritius (1M)</option>
+                        <option value="cyprus">Cyprus (1M)</option>
+                        <option value="eswatini">Eswatini (1M)</option>
+                        <option value="djibouti">Djibouti (1M)</option>
+                        <option value="fiji">Fiji (1M)</option>
+                        <option value="reunion">Réunion (1M)</option>
+                        <option value="comoros">Comoros (1M)</option>
+                        <option value="guyana">Guyana (800K)</option>
+                        <option value="bhutan">Bhutan (800K)</option>
+                        <option value="solomon_islands">Solomon Islands (700K)</option>
+                        <option value="macao">Macao (700K)</option>
+                        <option value="montenegro">Montenegro (600K)</option>
+                        <option value="luxembourg">Luxembourg (600K)</option>
+                        <option value="western_sahara">Western Sahara (600K)</option>
+                        <option value="suriname">Suriname (600K)</option>
+                        <option value="cabo_verde">Cabo Verde (600K)</option>
+                        <option value="micronesia">Micronesia (100K)</option>
+                        <option value="maldives">Maldives (500K)</option>
+                        <option value="malta">Malta (500K)</option>
+                        <option value="brunei">Brunei (400K)</option>
+                        <option value="belize">Belize (400K)</option>
+                        <option value="bahamas">Bahamas (400K)</option>
+                        <option value="iceland">Iceland (400K)</option>
+                        <option value="vanuatu">Vanuatu (300K)</option>
+                        <option value="barbados">Barbados (300K)</option>
+                        <option value="sao_tome_and_principe">São Tomé and Príncipe (200K)</option>
+                        <option value="samoa">Samoa (200K)</option>
+                        <option value="saint_lucia">Saint Lucia (200K)</option>
+                        <option value="kiribati">Kiribati (100K)</option>
+                        <option value="grenada">Grenada (100K)</option>
+                        <option value="saint_vincent_and_the_grenadines">Saint Vincent and the Grenadines (100K)</option>
+                        <option value="tonga">Tonga (100K)</option>
+                        <option value="seychelles">Seychelles (100K)</option>
+                        <option value="antigua_and_barbuda">Antigua and Barbuda (100K)</option>
+                        <option value="andorra">Andorra (80K)</option>
+                        <option value="dominica">Dominica (70K)</option>
+                        <option value="marshall_islands">Marshall Islands (60K)</option>
+                        <option value="saint_kitts_and_nevis">Saint Kitts and Nevis (50K)</option>
+                        <option value="liechtenstein">Liechtenstein (40K)</option>
+                        <option value="monaco">Monaco (40K)</option>
+                        <option value="san_marino">San Marino (30K)</option>
+                        <option value="palau">Palau (20K)</option>
+                        <option value="tuvalu">Tuvalu (10K)</option>
+                        <option value="nauru">Nauru (10K)</option>
+                        <option value="vatican_city">Vatican City (800)</option>
+                    </select>
+                    <div id="country-info" class="country-info"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="channel-name">Channel Name:</label>
+                    <input type="text" id="channel-name" placeholder="Enter your channel name..." maxlength="50">
+                    <div id="name-warning" class="warning"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="avatar-prompt">Profile Picture Prompt:</label>
+                    <textarea id="avatar-prompt" placeholder="Describe your profile picture (e.g., 'a cute cartoon cat with sunglasses')" rows="3"></textarea>
+                    <button onclick="generateAvatar()" class="btn secondary" id="generate-btn">Generate Avatar</button>
+                    <div id="avatar-warning" class="warning"></div>
+                </div>
+
+                <div class="avatar-preview" id="avatar-preview"></div>
+
+                <button onclick="createChannel()" class="btn primary" id="create-channel-btn" disabled>Create Channel</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="studio-layout">
+                <!-- Sidebar Navigation -->
+                <div class="studio-sidebar">
+                    <div class="studio-logo">
+                        <h2>YouTube Studio</h2>
+                    </div>
+                    <nav class="studio-nav">
+                        <div class="nav-item active" onclick="showStudioSection('dashboard')">
+                            <span class="nav-icon">📊</span>
+                            Dashboard
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('content')">
+                            <span class="nav-icon">🎥</span>
+                            Content
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('videos')">
+                            <span class="nav-icon">🎬</span>
+                            Videos
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('analytics')">
+                            <span class="nav-icon">📈</span>
+                            Analytics
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('monetization')">
+                            <span class="nav-icon">💰</span>
+                            Monetization
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('shop')">
+                            <span class="nav-icon">🛍️</span>
+                            Shop
+                        </div>
+                        <!-- Update Log Nav -->
+                        <div class="nav-item" onclick="showStudioSection('updates')">
+                            <span class="nav-icon">📝</span>
+                            Updates
+                        </div>
+                        <!-- New Game Manual Tab -->
+                        <div class="nav-item" onclick="showStudioSection('manual')">
+                            <span class="nav-icon">📖</span>
+                            Manual
+                        </div>
+                        <div class="nav-item" onclick="showStudioSection('settings')">
+                            <span class="nav-icon">⚙️</span>
+                            Settings
+                        </div>
+                        <div class="nav-item theme-toggle" id="menu-theme-toggle" title="Switch between light and dark mode" tabindex="0" aria-label="Dark mode toggle" onclick="toggleDarkThemeMenu()">
+                            <span class="theme-toggle-label">
+                                <span id="theme-toggle-icon" class="theme-switch">
+                                    <!-- Will be filled by JS: 🌙 or ☀️ -->
+                                </span>
+                                <span id="theme-toggle-text">Dark Mode</span>
+                            </span>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="studio-main">
+                    <!-- Header -->
+                    <div class="studio-header">
+                        <div class="channel-info">
+                            <div class="avatar-small" id="game-avatar"></div>
+                            <div class="channel-details">
+                                <h3 id="game-channel-name"></h3>
+                                <p id="game-country"></p>
+                            </div>
+                        </div>
+                        <div class="header-stats">
+                            <div class="stat-card">
+                                <span class="stat-value" id="subscriber-count">0</span>
+                                <span class="stat-label">Subscribers</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="video-count">0</span>
+                                <span class="stat-label">Videos</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="reputation">Good</span>
+                                <span class="stat-label">Status</span>
+                            </div>
+                            <div class="stat-card" id="monetization-card">
+                                <span class="stat-value" id="cash-display">$0.00</span>
+                                <span class="stat-label">Revenue</span>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <div class="day-clock" id="day-clock"></div>
+                        </div>
+                    </div>
+
+                    <!-- Studio Sections -->
+                    <div class="studio-content">
+                        <!-- Dashboard Section -->
+                        <div id="studio-dashboard" class="studio-section active">
+                            <h2>Channel Dashboard</h2>
+                            <div class="dashboard-grid">
+                                <div class="dashboard-card">
+                                    <h3>Latest Video Performance</h3>
+                                    <div id="latest-video-stats"></div>
+                                </div>
+                                <div class="dashboard-card">
+                                    <h3>Channel Overview</h3>
+                                    <div class="overview-stats">
+                                        <div class="overview-item">
+                                            <span class="overview-value" id="total-views">0</span>
+                                            <span class="overview-label">Total Views</span>
+                                        </div>
+                                        <div class="overview-item">
+                                            <span class="overview-value" id="total-likes">0</span>
+                                            <span class="overview-label">Total Likes</span>
+                                        </div>
+                                        <div class="overview-item">
+                                            <span class="overview-value" id="total-comments">0</span>
+                                            <span class="overview-label">Total Comments</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dashboard-card">
+                                    <h3>Skills</h3>
+                                    <div id="skills-overview">
+                                        <div class="overview-item">
+                                            <span class="overview-value" id="editing-skill-display">0</span>
+                                            <span class="overview-label">Editing Skill</span>
+                                        </div>
+                                        <!-- Add more skills here later if needed -->
+                                    </div>
+                                </div>
+                                <div class="dashboard-card trending-info">
+                                    <h3>Today's Trends</h3>
+                                    <div id="trending-display"></div>
+                                </div>
+                                <div class="dashboard-card notifications-card">
+                                    <h3>Recent Activity</h3>
+                                    <div id="notifications" class="dashboard-notifications"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Section -->
+                        <div id="studio-content" class="studio-section">
+                            <div class="content-header">
+                                <h2>Content</h2>
+                                <button onclick="showCreateContent()" class="btn-primary">Create</button>
+                            </div>
+                            
+                            <!-- Upload Schedule Setting -->
+                            <div id="upload-schedule-setting" class="upload-schedule-panel" style="margin-bottom:22px; background:#f8f9fa; border-radius:9px; padding:22px 18px;">
+                                <label for="upload-schedule-enabled" style="font-weight:600; font-size:1em; display:flex; align-items:center; gap: 10px; cursor: pointer;">
+                                    <input type="checkbox" id="upload-schedule-enabled" style="width: auto; height: auto; transform: scale(1.3);">
+                                    <span>Enable Upload Schedule</span>
+                                </label>
+                                <div id="schedule-options" style="display: none; align-items: center; gap: 10px; margin-left: 20px;">
+                                    <label for="upload-schedule-select" style="font-weight:600;font-size:1em;">Upload Schedule:</label>
+                                    <select id="upload-schedule-select" style="margin-left:13px; padding:7px 15px; border-radius:7px; font-size:1em; border:1px solid #bbb;">
+                                        <option value="1">1 video per day</option>
+                                        <option value="5">1 video per 5 days</option>
+                                        <option value="10">1 video per 10 days</option>
+                                    </select>
+                                    <span id="upload-schedule-bonus" style="margin-left:20px; font-size:0.95em; color:#28a745; display:none;">Bonus: 1% more views for posting on schedule!</span>
+                                    <span id="upload-schedule-penalty" style="margin-left:20px; font-size:0.95em; color:#d7263d; display:none;">Penalty: 3% less views for failing schedule!</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Create Content Panel -->
+                            <div id="create-content-panel" class="create-panel" style="display: none;">
+                                <div class="panel-header">
+                                    <h3>Create New Content</h3>
+                                    <button onclick="hideCreateContent()" class="btn-close">×</button>
+                                </div>
+                                <div class="video-creation">
+                                    <!-- Video Type Tabs -->
+                                    <div class="video-type-tabs">
+                                        <button class="tab-btn active" onclick="switchVideoType('video')" id="video-tab">Videos</button>
+                                        <button class="tab-btn" onclick="switchVideoType('shorts')" id="shorts-tab">Shorts</button>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="video-title">Title:</label>
+                                            <input type="text" id="video-title" placeholder="Enter title..." maxlength=100>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Video Content Type (only for regular videos) -->
+                                    <div class="form-row" id="video-type-group">
+                                        <div class="form-group">
+                                            <label for="video-type">Video Type:</label>
+                                            <select id="video-type">
+                                                <option value="gaming">Gaming</option>
+                                                <option value="vlog">Vlog</option>
+                                                <option value="tutorial">Tutorial</option>
+                                                <option value="music">Music</option>
+                                                <option value="comedy">Comedy</option>
+                                                <option value="review">Review</option>
+                                                <option value="educational">Educational</option>
+                                                <option value="sports">Sports</option>
+                                                <option value="cooking">Cooking</option>
+                                                <option value="travel">Travel</option>
+                                                <option value="tech">Technology</option>
+                                                <option value="beauty">Beauty</option>
+                                                <option value="fitness">Fitness</option>
+                                                <option value="diy">DIY</option>
+                                                <option value="anime">Anime</option>
+                                                <option value="asmr">ASMR</option>
+                                                <option value="reaction">Reaction</option>
+                                                <option value="unboxing">Unboxing</option>
+                                                <option value="lifestyle">Lifestyle</option>
+                                                <option value="documentary">Documentary</option>
+                                                <option value="news">News</option>
+                                                <option value="podcast">Podcast</option>
+                                                <option value="art">Art</option>
+                                                <option value="science">Science</option>
+                                                <option value="history">History</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="video-description">Description:</label>
+                                            <textarea id="video-description" placeholder="Describe your content..." rows="3" maxlength="1000"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="video-tags">Tags (separate with commas):</label>
+                                            <input type="text" id="video-tags" placeholder="funny, tutorial, beginner, 2024..." maxlength="50">
+                                            <div class="tags-info">
+                                                <small>Use trending tags for bonus views!</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Thumbnail section (only for regular videos) -->
+                                    <div class="form-row" id="thumbnail-section">
+                                        <div class="form-group">
+                                            <label for="thumbnail-prompt">Thumbnail Description:</label>
+                                            <div class="thumbnail-controls">
+                                                <textarea id="thumbnail-prompt" placeholder="Describe your thumbnail (e.g., 'colorful gaming setup with surprised face')" rows="2" maxlength="300"></textarea>
+                                                <button onclick="generateThumbnail()" class="btn-secondary" id="generate-thumbnail-btn">Generate</button>
+                                            </div>
+                                            <div class="thumbnail-preview" id="thumbnail-preview"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-actions">
+                                        <button onclick="handleContentCreationStep()" class="btn-primary" id="upload-btn">Film Video</button>
+                                        <button onclick="editVideo()" class="btn-secondary" id="edit-btn" style="display: none;">Edit Video</button>
+                                        <button onclick="hideCreateContent()" class="btn-secondary">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Video List -->
+                            <div class="video-table">
+                                <div id="video-table-body"></div>
+                            </div>
+                        </div>
+
+                        <!-- Videos Section -->
+                        <div id="studio-videos" class="studio-section">
+                            <h2 style="margin-bottom:24px;">All Videos</h2>
+                            <div id="all-videos-list" style="margin-top:14px;"></div>
+                        </div>
+
+                        <!-- Analytics Section -->
+                        <div id="studio-analytics" class="studio-section">
+                            <h2>Analytics</h2>
+                            <div class="analytics-cards">
+                                <div class="analytics-card">
+                                    <h3>Performance Overview</h3>
+                                    <canvas id="performance-chart" width="400" height="200"></canvas>
+                                </div>
+                                <div class="analytics-card">
+                                    <h3>Top Videos</h3>
+                                    <div id="top-videos-list"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monetization Section -->
+                        <div id="studio-monetization" class="studio-section">
+                            <h2>Monetization</h2>
+                            <div class="monetization-status">
+                                <div class="monetization-card">
+                                    <h3>Channel Status</h3>
+                                    <div id="monetization-status-content"></div>
+                                </div>
+                                <div class="monetization-card">
+                                    <h3>Revenue Overview</h3>
+                                    <div id="revenue-breakdown"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shop Section -->
+                        <div id="studio-shop" class="studio-section">
+                            <h2>Software Shop</h2>
+                            <p style="margin-bottom: 20px; color: #606060;">Purchase editing software to improve your video quality and editing speed!</p>
+                            <div id="shop-items-container" class="shop-grid">
+                                <!-- Shop items will be rendered here by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Update Log Section -->
+                        <div id="studio-updates" class="studio-section">
+                            <h2>Update Log</h2>
+                            <ul class="update-log">
+                               <li><strong>v1.0.0</strong> - The Game's Release:
+                                  <ul>
+                                    <li>Made the AI Video Analyzer less harsh so the game can be fun for everyone.</li>
+                                 <li><strong>v0.9.9</strong> - Major Feature Update & Enhancements:
+                                    <ul>
+                                        
+                                        <li>Fully removed **Community Posts & Polls** feature, soon going to get added back.</li>
+                                        <li>Made the **Upload Schedule System** bonuses for consistency and penalties for missed uploads balanced.</li>
+                                        <li>Enhanced **AI Video Analysis**: more precise scoring, dynamic view rates, and improved detection of content quality and similarity.</li>
+                                        <li>Improved **Comment AI**: now more realistic and smarter, with randomly generated usernames for comments.</li>
+                                        <li>Added **XSS (Cross-Site Scripting) detection** for all user inputs to enhance security.</li>
+                                        <li>Various UI/UX improvements, dark mode consistency, and minor bug fixes across the game.</li>
+                                    </ul>
+                                </li>
+                                 <li><strong>v0.9.8</strong> - Introduced update log feature and game manual enhancements.<li>
+                                <li><strong>v0.9.7</strong> - Significant Content & Engagement Overhaul:
+                                    <ul>
+                                        <li>Redesigned the "Content" and "Videos" tabs with improved table layouts, clearer statistics, and better visual presentation for your uploaded content.</li>
+                                        <li>Minor bug fixes and performance optimizations across various game systems for a smoother experience.</li>
+                                        <li>Adjusted monetization rates for both regular videos and Shorts, along with recalibrating the AI scoring system for better game balance.</li>
+                                        <li>Expanded the game manual with detailed sections explaining new features, game mechanics, and strategic tips for channel growth.</li>
+                                    </ul>
+                                </li>
+                                <li><strong>v0.9.6</strong> - Added a game manuual that explains how you can play the game.</li>
+                                <li><strong>v0.9.5</strong> - Added offline progression notice and improved AI analysis.</li>
+
+                              <li><strong>v0.9.0</strong> - Added offline progression notice and improved AI analysis.</li>
+                              <ul>
+                                        <li>Improved day/night cycle visuals and added subtle transition animations (sunrise/sunset) to the game's background.</li>
+ <li><strong>v0.8.5</strong> - Added the option to delete individual videos from the "Video Details" modal, providing more control over your channel's content.</li>
+                                <li><strong>v0.6.5</strong> - Added subscriber interest mechanics.</li>
+                                <li><strong>v0.5.0</strong> - Added day/night cycle.</li>
+                                <li><strong>v0.3.5</strong> - Added trending topics.</li>
+                                  <li><strong>v0.3.1</strong> - Added dark mode.</li>
+                                  <li><strong>v0.3.0</strong> - Completly reworked the UI.</li>
+                                 <li><strong>v0.2.5</strong> - Added descriptions.</li>
+                                 <li><strong>v0.2.0</strong> - Added genres.</li>
+                                 <li><strong>v0.1.0</strong> - Added comments.</li>
+                                 <li><strong>v0.0.5</strong> - Added subscribers, likes, dislikes.</li>
+                                 <li><strong>v0.0.3</strong> - Added a way to create videos.</li>
+                                 <li><strong>v0.0.2</strong> - Added the starting UI.</li>
+                                <li><strong>v0.0.2</strong> - Started working on the game.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Game Manual Section -->
+                        <div id="studio-manual" class="studio-section">
+                            <h2>Game Manual</h2>
+                            <div class="manual-content">
+                                <h3>Important Notice</h3>
+                                <ul>
+                                    <li><strong>Game Versions:</strong> To avoid losing your progress, please ensure you always play on the pinned version of the game. Progress is not guaranteed to transfer between different versions.</li>
+                                    <li><strong>Offline Progression:</strong> Your channel continues to operate and gain views, likes, and subscribers even when you're not actively playing the game. Check back regularly to see your progress!</li>
+                                </ul>
+                                <h3>Overview</h3>
+                                <p>YouTuber Simulator guides you through creating and growing a YouTube channel. Start by choosing your country, naming your channel—and generating a profile avatar. Beware of NSFW content: using inappropriate names or titles/avatars will hurt your reputation.</p>
+                                <h3>Channel Creation</h3>
+                                <ul>
+                                    <li><strong>Country:</strong> Determines your potential subscriber pool and starting quality tier.</li>
+                                    <li><strong>Name & Avatar:</strong> Describe them; AI generates images. Avoid NSFW keywords to maintain good reputation.</li>
+                                </ul>
+                                <h3>Uploading Videos</h3>
+                                <ul>
+                                    <li><strong>Film:</strong> Click "Film Video", wait 10 seconds to simulate filming.</li>
+                                    <li><strong>Edit:</strong> Equip and equip software from the Shop to edit—reducing upload time and boosting quality.</li>
+                                    <li><strong>Thumbnail:</strong> Describe and generate a custom thumbnail (16:9) for regular videos; Shorts auto-generate a vertical thumbnail.</li>
+                                    <li><strong>AI Analysis:</strong> Videos are scored 1–10 by an AI algorithm. Higher score → more views, likes, and subscribers.</li>
+                                </ul>
+                                <h3>Video Mechanics</h3>
+                                <h4>View Duration</h4>
+                                <ul>
+                                    <li>Each video has a "live view duration" (60 seconds to 2 hours) during which it actively gains views and interacts with the audience.</li>
+                                    <li>This duration is primarily determined by your video's AI Score: higher scores lead to longer periods of live viewership.</li>
+                                </ul>
+                                <h4>Dynamic Views</h4>
+                                <ul>
+                                    <li><strong>Base View Rate:</strong> Determined by the video's AI score, content type, description, and tags.</li>
+                                    <li><strong>Subscriber Boost:</strong> Your current subscriber count provides a bonus to your videos' view rates.</li>
+                                    <li><strong>Trending Multipliers:</strong> Matching daily trending genres or tags in your videos gives you significant view bonuses. Failing to use trending tags can incur a small penalty.</li>
+                                    <li><strong>Reputation & NSFW:</strong> Your channel's reputation and any NSFW content in the video (title, description, tags, thumbnail) severely impact views.</li>
+                                    <li><strong>Similarity Penalty:</strong> Uploading content too similar to previous videos will result in reduced views.</li>
+                                    <li><strong>Upload Schedule:</strong> Maintaining a consistent upload schedule can provide a small view bonus, while missing it repeatedly can incur a penalty.</li>
+                                    <li><strong>Randomness:</strong> A small random variability is applied to simulate the unpredictable nature of content virality.</li>
+                                </ul>
+                                <h3>Game Systems</h3>
+                                <h4>Reputation</h4>
+                                <ul>
+                                    <li><strong>States:</strong> Your channel can have a status of <strong>Good Standing</strong>, <strong>Under Review</strong>, <strong>Content Violation</strong>, or <strong>Account Terminated</strong>.</li>
+                                    <li><strong>Penalties:</strong> Using NSFW content (names, titles, descriptions, avatars) or repeatedly uploading similar/low-quality content will lower your reputation.</li>
+                                    <li><strong>Recovery:</strong> If your channel is "Under Review," uploading 3 rule-compliant videos in a row can restore your reputation to "Good Standing."</li>
+                                </ul>
+                                <h4>Trending</h4>
+                                <ul>
+                                    <li>Each day, there's a trending video genre and two trending tags.</li>
+                                    <li>Using the trending genre or matching trending tags in your videos gives you bonus views.</li>
+                                    <li>You can check today's trends on your Dashboard.</li>
+                                </ul>
+                                <h4>Upload Schedule</h4>
+                                <ul>
+                                    <li>You can enable an upload schedule (e.g., 1 video per day, 1 video per 5 days).</li>
+                                    <li>Uploading on schedule gives a small view bonus (+1%).</li>
+                                    <li>Missing your schedule for 5 times in a row will result in a 3% view penalty until you fulfill the schedule 3 times consecutively.</li>
+                                </ul>
+                                <h4>Monetization</h4>
+                                <ul>
+                                    <li>Monetization unlocks once you reach <strong>1,000 subscribers</strong>.</li>
+                                    <li>Once monetized, you earn revenue: <strong>$0.01 to $0.06 per view</strong> on regular videos, and <strong>0.0001$ to 0.00006$ per view</strong> on Shorts.</li>
+                                </ul>
+                                <h4>AI Analysis & Video Score</h4>
+                                <ul>
+                                    <li>Every video you upload is analyzed and given an AI Score from 1-10.</li>
+                                    <li>Factors like title clarity, thumbnail appeal, content type popularity, description quality, and tag relevance influence this score.</li>
+                                    <li>A higher AI score directly leads to more views, likes, and subscriber growth.</li>
+                                </ul>
+                                <h4>Subscriber Interest</h4>
+                                <ul>
+                                    <li><img src="https://em-content.zobj.net/thumbs/120/apple/354/green-heart_1f49a.png" alt="Green Heart Emoji" style="height:1.2em;vertical-align:middle;margin-right:0.3em;"> <span>Subscribers' Interest: This metric indicates how engaged your subscribers are. Higher interest means fewer unsubscribes. It naturally decays gradually throughout the day. Create interesting videos and actively post polls/messages to keep it high!</li>
+                                </ul>
+                                <h4>Posts & Polls</h4>
+                                <ul>
+                                    <li>Use the "Posts" feature (available from the Content tab) to engage with your subscribers between video uploads.</li>
+                                    <li>Highly engaging messages or successful polls can boost your subscribers' interest by up to 12%, mitigating the daily decay.</li>
+                                </ul>
+                                <h4>Analytics</h4>
+                                <ul>
+                                    <li>The <strong>Performance Overview</strong> chart displays your channel's views, likes, subscribers gained, and overall subscriber interest over the last 7 days. This helps you track your channel's growth and audience engagement.</li>
+                                    <li>The <strong>Top Videos</strong> list highlights your most successful videos by view count, allowing you to identify what content resonates best with your audience.</li>
+                                    <li>You can view more detailed historical statistics for your channel over its lifetime by clicking the "Channel Stats" button at the bottom right of the screen.</li>
+                                </ul>
+                                <h4>Day/Night Cycle</h4>
+                                <ul>
+                                    <li>The game features a 2-minute day and night cycle.</li>
+                                    <li>This cycle affects the background visuals and transitions the game's theme between light and dark modes, providing a dynamic visual experience.</li>
+                                    <li>Background music also changes with the day/night cycle.</li>
+                                </ul>
+                                <h4>Software Shop & Skills</h4>
+                                <ul>
+                                    <li>In the "Shop" section, you can purchase editing software.</li>
+                                    <li>Each software provides a bonus to your editing skill and a quality bonus to your videos, reducing their editing time.</li>
+                                    <li>Some advanced software may require a certain level of editing skill to purchase.</li>
+                                </ul>
+                                <h4>IP Ban & Alt Accounts</h4>
+                                <ul>
+                                    <li>Repeated and severe violations can lead to an "IP Ban," preventing you from creating new channels in your current country.</li>
+                                    <li>If banned, you have the option to "relocate to a new country" to start a fresh channel, but your past violations will be noted.</li>
+                                </ul>
+                                <h3>Tips & Strategies</h3>
+                                <ul>
+                                    <li>Equip faster, higher-bonus editing software to maximize AI score and quality interest boost.</li>
+                                    <li>Use trending genres and tags each day for extra view multipliers.</li>
+                                    <li>Avoid NSFW names, titles, or descriptions to prevent steep penalties.</li>
+                                    <li>Maintain a consistent upload schedule; 3 on-schedule uploads removes penalties.</li>
+                                    <li>Post polls or messages to subscribers when idle; high-engagement posts boost interest by up to 12%.</li>
+                                    <li>Recover from warnings by uploading 3 rule-compliant videos in a row.</li>
+                                </ul>
+                                <h3>Frequently Asked Questions (Q&A)</h3>
+                                <dl>
+                                    <dt>Q: Why is this game so hard?</dt>
+                                    <dd>A: YouTuber Simulator is designed to reflect the competitive and often challenging reality of content creation. Building a successful channel takes time, dedication, and strategic choices. Don't give up! Experiment with different content types, engage your audience, and adapt to trends.</dd>
+
+                                    <dt>Q: Why is the AI algorithm so harsh?</dt>
+                                    <dd>A: The AI algorithm is intentionally designed to be critical, simulating real-world platform algorithms that are constantly evaluating content quality, relevance, and adherence to guidelines. This encourages you to think strategically about your video titles, thumbnails, descriptions, and overall content quality to maximize your reach and avoid penalties.</dd>
+
+                                    <dt>Q: Why am I gaining so little cash?</dt>
+                                    <dd>A: Monetization only unlocks once you reach <strong>1,000 subscribers</strong>. Even after that, revenue generation is based on views ($1 per 100 views for videos, $1 per 1,000 views for Shorts). Early on, focus on growing your subscriber base and view counts. Once you scale up, the cash will follow!</dd>
+
+                                    <dt>Q: My subscriber interest keeps dropping. How do I fix it?</dt>
+                                    <dd>A: Subscriber interest naturally decays each day. To combat this, consistently upload high-quality videos (aim for high AI scores) and use the "Posts" feature to engage your community with messages and polls. Successful engagement can significantly boost interest.</dd>
+
+                                    <dt>Q: Why did my reputation decrease, or why was my account terminated?</dt>
+                                    <dd>A: Reputation penalties are severe for inappropriate content (NSFW names, titles, descriptions, avatars) or for repeatedly uploading similar/low-quality content. Account termination occurs after multiple violations or if you continue to create alt accounts after an IP ban. Always strive for clean, original, and engaging content.</dd>
+
+                                    <dt>Q: What's the best way to get more views?</dt>
+                                    <dd>A: Focus on creating content with high AI scores, utilizing trending genres and tags, and maintaining your upload schedule. Also, keep your subscriber interest high through engaging posts and polls. High-quality content and consistent engagement are key!</dd>
+
+                                    <dt>Q: Why are my videos gaining low scores?</dt>
+                                    <dd>A: The game's AI system is designed to reward descriptive and creative writing in your video titles, descriptions, and thumbnail prompts. Focus on crafting engaging and detailed text to achieve higher AI scores and better in-game performance.</dd>
+
+                                    <dt>Q: Are you going to add an easy mode?</dt>
+                                    <dd>A: YouTuber Simulator is designed to simulate the challenging reality of content creation. There are no immediate plans to add an "easy mode" as the core experience is intended to be a difficult but rewarding simulation of growth in a competitive environment. This might change if too many users request it.</dd>
+                                </dl>
+                            </div>
+                        </div>
+                        <!-- Settings Section -->
+                        <div id="studio-settings" class="studio-section">
+                            <h2>Channel Settings</h2>
+                            <div class="settings-cards">
+                                <div class="settings-card">
+                                    <h3>Channel Information</h3>
+                                    <div class="setting-item">
+                                        <label>Channel Name:</label>
+                                        <span id="settings-channel-name"></span>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Country:</label>
+                                        <span id="settings-country"></span>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label>Status:</label>
+                                        <span id="settings-status"></span>
+                                    </div>
+                                </div>
+                                <div class="settings-card">
+                                    <h3>Sound</h3>
+                                    <div class="setting-item">
+                                        <label for="sound-volume-slider">Volume:</label>
+                                        <input type="range" id="sound-volume-slider" min="0" max="100" value="100" style="margin-left:12px; vertical-align: middle;">
+                                        <span id="sound-volume-value" style="margin-left:8px;">100%</span>
+                                    </div>
+                                </div>
+                                <div class="settings-card danger-zone">
+                                    <h3>Danger Zone</h3>
+                                    <p>Permanently delete your YouTube channel</p>
+                                    <button onclick="showDeleteAccountModal()" class="btn-danger">Delete Channel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Delete Account Modal -->
+        <div id="delete-account-modal" class="modal">
+            <div class="modal-content delete-account-modal">
+                <span class="close" onclick="closeDeleteAccountModal()">&times;</span>
+                <h2>Delete Your YouTube Channel</h2>
+                <p>Are you sure you want to permanently delete your channel? This action cannot be undone.</p>
+                <div class="delete-warning">
+                    <p> Deleting your account will:</p>
+                    <ul>
+                        <li>Remove all your videos</li>
+                        <li>Permanently delete your channel name</li>
+                        <li>Reset your subscriber count</li>
+                        <li>Prevent you from creating a new account with the same details</li>
+                    </ul>
+                </div>
+                <div class="confirmation-group">
+                    <label>
+                        <input type="checkbox" id="confirm-delete-checkbox">
+                        I understand this action cannot be reversed
+                    </label>
+                </div>
+                <div class="delete-actions">
+                    <button onclick="cancelDeleteAccount()" class="btn secondary">Cancel</button>
+                    <button onclick="confirmDeleteAccount()" class="btn delete" disabled>Delete Account</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Details Modal -->
+        <div id="video-details" class="modal video-details-modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeVideoDetails()">&times;</span>
+                <div id="video-details-content"></div>
+                <div id="delete-video-actions" style="display:none; margin-top:20px; text-align:center;">
+                    <button id="delete-video-btn" class="btn delete">Delete Video</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Video Confirm Modal -->
+        <div id="delete-video-modal" class="modal" style="display:none;">
+            <div class="modal-content" style="max-width: 400px;text-align:center;">
+                <span class="close" onclick="closeDeleteVideoModal()">&times;</span>
+                <h2>Delete Video?</h2>
+                <p>This will permanently delete your video and its stats. This action cannot be undone.</p>
+                <div class="delete-actions" style="margin-top:18px;">
+                    <button onclick="closeDeleteVideoModal()" class="btn secondary">Cancel</button>
+                    <button onclick="confirmDeleteVideo()" class="btn delete" id="confirm-delete-video-btn">Delete Video</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <div class="game-over-container">
+                <h2 id="game-over-title">Account Terminated!</h2>
+                <p id="game-over-message"></p>
+                <div class="game-over-actions">
+                    <button onclick="createAltAccount()" class="btn primary" id="alt-account-btn">Create Alt Account</button>
+                    <button onclick="restartGame()" class="btn secondary">Start New Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- IP Ban Screen -->
+        <div id="ip-ban-screen" class="screen">
+            <div class="ban-container">
+                <h2>IP BANNED!</h2>
+                <p>Your IP address has been permanently banned from YouTube for repeated violations.</p>
+                <div class="relocation-options">
+                    <h3>Relocate to a New Country</h3>
+                    <select id="relocation-country-select">
+                        <option value="">Select a new country...</option>
+                    </select>
+                    <button onclick="relocateToNewCountry()" class="btn primary" id="relocate-btn" disabled>Start Over</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical statistics modal, restored as requested -->
+        <div id="stats-modal" class="modal" style="display: none;">
+            <div class="modal-content" style="max-width: 600px; text-align: center;">
+                <span class="close" onclick="closeStatsModal()">&times;</span>
+                <h2>Historical Statistics</h2>
+                <canvas id="channelStatsChart" width="500" height="250"></canvas>
+                <div id="stats-summary"></div>
+            </div>
+        </div>
+
+        <button id="show-stats-btn" class="btn secondary" style="position:fixed;bottom:16px;right:16px;z-index:99; display:none;" onclick="openStatsModal()"> Channel Stats</button>
+
+        <script src="script.js"></script>
+        <!-- Background Music (will be handled/changed by JS now for day/night transitions) -->
+        <audio id="background-music-day" src="Undertale OST 025 - Dating Start!.mp3" style="display:none;" loop></audio>
+        <audio id="background-music-night" src="Pirate_Bay_Theme.mp3.mp3" style="display:none;" loop></audio>
+        <!-- Remove deprecated music autoplay as music will be started by JS. -->
+        <!-- <audio id="background-music" src="Mii%20Editor%20-%20Mii%20Maker%20%28Wii%20U%29%20Music%20%5B%20ezmp3.cc%20%5D.mp3" loop autoplay style="display:none;"></audio> -->
+    </div>
+</body>
+</html>
